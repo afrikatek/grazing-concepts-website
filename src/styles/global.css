@@ -50,6 +50,10 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Guard against stray horizontal scroll on small screens. `clip` (not
+       `hidden`) so it never becomes a scroll container that breaks the sticky
+       header. */
+    overflow-x: clip;
   }
 
   body {
@@ -61,6 +65,15 @@
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* Media never forces the layout wider than its container. */
+  img,
+  svg,
+  video,
+  iframe {
+    max-width: 100%;
   }
 
   /* Kill all rounding and shadows — separation is hairlines + colour + photos */

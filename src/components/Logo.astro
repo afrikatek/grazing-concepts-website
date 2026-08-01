@@ -13,12 +13,15 @@ interface Props {
 const { size = 52, class: className = '' } = Astro.props;
 ---
 
+<!-- width/height attributes set the default rendered size; a `class` (e.g. a
+     responsive w-*/h-*) can override it. Sizing lives outside inline style so it
+     stays overridable. -->
 <img
   src="/logo.jpeg"
   width={size}
   height={size}
   alt="Grazing Concepts"
   class={className}
-  style={`width:${size}px;height:${size}px;display:block;clip-path:circle(50%);`}
+  style="display:block;clip-path:circle(50%);object-fit:cover;"
   decoding="async"
 />

@@ -10,13 +10,13 @@ const isActive = (href: string) =>
 <header class="sticky top-0 z-50 bg-charcoal text-bone border-b border-white/10">
   <div class="shell flex items-center justify-between gap-6" style="min-height:76px;">
     <!-- Brand -->
-    <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Grazing Concepts — home">
-      <Logo size={52} />
-      <span class="flex flex-col leading-none">
+    <a href="/" class="flex items-center gap-2.5 sm:gap-3 min-w-0" aria-label="Grazing Concepts — home">
+      <Logo size={52} class="shrink-0 w-11 h-11 sm:w-[52px] sm:h-[52px]" />
+      <span class="flex flex-col leading-none min-w-0">
         <span
-          class="font-bold text-bone"
-          style="font-size:15px;letter-spacing:0.14em;">GRAZING CONCEPTS</span>
-        <span class="serif text-sage" style="font-size:14px;margin-top:3px;"
+          class="font-bold text-bone whitespace-nowrap"
+          style="font-size:clamp(12px,3.4vw,15px);letter-spacing:0.12em;">GRAZING CONCEPTS</span>
+        <span class="serif text-sage hidden sm:block" style="font-size:14px;margin-top:3px;"
           >{site.tagline}</span>
       </span>
     </a>
