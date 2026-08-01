@@ -147,26 +147,105 @@ npx vercel dev                     # runs the Astro build + /api function togeth
 
 ## Deploying (Vercel)
 
-> **Full step-by-step: [`DEPLOYMENT.md`](./DEPLOYMENT.md)** — Resend + Turnstile
-> setup, environment variables, custom domain, verification and troubleshooting.
+> **Full step-by-step with DNS, custom domain and troubleshooting:
+> [`DEPLOYMENT.md`](./DEPLOYMENT.md).** The summary below is enough to get it live.
 
-The site is static Astro plus one Vercel serverless function (`api/contact.ts`) —
+The site is static Astro plus **one** Vercel serverless function (`api/contact.ts`).
 Vercel auto-detects Astro (build `npm run build`, output `dist`) and deploys the
-`/api` directory as functions. No adapter needed.
+top-level `api/` directory as functions — **no adapter or extra config needed**.
+`vercel.json` just sets `cleanUrls` + `trailingSlash: false`.
+
+```
+Browser ─POST /api/contact─▶ Vercel Function ─▶ Turnstile verify ─▶ Resend ─▶ inbox
+Static pages (dist/) ───────▶ Vercel CDN
+```
+
+### 0. Pre-flight
+
+```bash
+npm install
+npm run build      # astro check + build; must finish with 0 errors
+```
+
+### 1. Get the service keys (needed only for the contact form)
+
+- **Resend** (email): create an API key, then verify the sending domain
+  (`grazingconcepts.africa`) by adding the SPF/DKIM DNS records Resend gives you.
+  For a quick test before verifying, send from `onboarding@resend.dev`.
+- **Cloudflare Turnstile** (spam protection): create a widget to get a **site key**
+  and **secret key** pair. Optional — skip both keys and the form still works
+  without a challenge.
+
+The pages render fine without any of this; only the form needs it.
+
+### 2. Deploy
+
+**Option A — CLI (fastest):**
 
 ```bash
 npm i -g vercel
-vercel            # first run links/creates the project, deploys a preview
-vercel --prod     # production
+vercel login
+vercel            # links/creates the project + a PREVIEW deploy
+vercel --prod     # promote to PRODUCTION
 ```
 
-Then set the environment variables from the table above in the Vercel dashboard
-(or `vercel env add …`) and redeploy. Or connect the Git repo in the Vercel
-dashboard for automatic deploys with per-branch previews.
+Accept the detected settings (Framework **Astro**, build `npm run build`, output
+`dist`).
 
-`vercel.json` sets `cleanUrls` + `trailingSlash: false`. Set the production URL in
-`astro.config.mjs` (`site:`) so the sitemap, RSS and canonical URLs are correct —
-currently `https://grazingconcepts.africa`.
+**Option B — Git (automatic deploys):**
+
+```bash
+git init && git add -A && git commit -m "Grazing Concepts website"
+# push to GitHub/GitLab/Bitbucket, then in the Vercel dashboard:
+# Add New → Project → Import repo → Deploy
+```
+
+Every push to the default branch deploys to production; other branches/PRs get
+preview URLs.
+
+### 3. Set environment variables, then redeploy
+
+In **Vercel → Project → Settings → Environment Variables** (Production, and ideally
+Preview). Mark secrets as *Sensitive*.
+
+| Variable | Type | Example / notes |
+|---|---|---|
+| `RESEND_API_KEY` | Secret | `re_…` from resend.com/api-keys |
+| `CONTACT_FROM` | Plain | `Grazing Concepts <enquiries@grazingconcepts.africa>` (verified sender) |
+| `CONTACT_TO` | Plain | `grazingconceptszw@gmail.com` (any inbox) |
+| `TURNSTILE_SECRET_KEY` | Secret | Cloudflare Turnstile secret |
+| `ALLOWED_ORIGIN` | Plain | `https://grazingconcepts.africa` (comma-separate for more) |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Plain (build) | Cloudflare Turnstile **site** key |
+
+Or via CLI: `vercel env add <NAME> production` for each.
+
+```bash
+vercel --prod      # redeploy so the variables take effect
+```
+
+> `PUBLIC_TURNSTILE_SITE_KEY` is baked in at **build time**, so you must redeploy
+> after setting or changing it. (Git flow: just push a commit or hit **Redeploy**.)
+
+### 4. Custom domain
+
+Vercel → Project → **Settings → Domains → Add** `grazingconcepts.africa`, then
+point DNS as Vercel instructs. Keep `ALLOWED_ORIGIN` and `astro.config.mjs`
+(`site:` — currently `https://grazingconcepts.africa`) matching the final URL so
+CORS, sitemap, RSS and canonical links stay correct.
+
+### 5. Verify
+
+Open **/contact** on the live site, submit a test enquiry — on success the form is
+replaced by an inline thank-you and the email lands in `CONTACT_TO`. If it fails,
+check **Vercel → Project → Logs** (or `vercel logs <url>`); the error codes
+(`origin_not_allowed`, `turnstile_failed`, `server_misconfigured`, `send_failed`)
+are explained in [`DEPLOYMENT.md`](./DEPLOYMENT.md#troubleshooting).
+
+### Redeploy / rollback
+
+- **Redeploy:** `vercel --prod`, push a commit, or **Redeploy** in the dashboard.
+- **Rollback:** Vercel → **Deployments** → pick a previous good deploy →
+  **Promote to Production** (instant).
 
 ---
 
