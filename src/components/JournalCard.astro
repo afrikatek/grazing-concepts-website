@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../utils/format';
+
+interface Props {
+  post: CollectionEntry<'journal'>;
+  featured?: boolean;
+}
+const { post, featured = false } = Astro.props;
+const { title, description, category, pubDate, author, heroImage, heroAlt, readingTime } = post.data;
+const href = `/journal/${post.id}`;
+---
+
+{
+  featured ? (
+    <article class="grid md:grid-cols-2 border border-line bg-bone">
+      <a href={href} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+        <img
+          src={heroImage}
+          alt={heroAlt}
+          width="800"
+          height="600"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover"
+          style="aspect-ratio:4/3;"
+        />
+      </a>
+      <div class="p-8 md:p-10 flex flex-col justify-center">
+        <div class="flex items-center gap-3 flex-wrap mb-4" style="font-size:12px;">
+          <span class="uppercase font-semibold text-ember" style="letter-spacing:0.14em;">{category}</span>
+          <span class="text-stone">·</span>
+          <span class="text-stone">{formatDate(pubDate)}</span>
+          <span class="text-stone">·</span>
+          <span class="text-stone">{readingTime}</span>
+        </div>
+        <h3 class="h3 mb-3" style="font-size:clamp(24px,3vw,32px);">
+          <a href={href} class="hover:text-deep-moss transition-colors">{title}</a>
+        </h3>
+        <p class="text-stone measure mb-5" style="font-size:16px;">{description}</p>
+        <a href={href} class="link self-start">Read the note →</a>
+      </div>
+    </article>
+  ) : (
+    <article class="flex flex-col border border-line bg-bone group">
+      <a href={href} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+        <img
+          src={heroImage}
+          alt={heroAlt}
+          width="600"
+          height="400"
+          loading="lazy"
+          decoding="async"
+          class="w-full object-cover"
+          style="aspect-ratio:3/2;"
+        />
+      </a>
+      <div class="p-6 flex flex-col flex-1">
+        <div class="flex items-center gap-2 flex-wrap mb-3" style="font-size:11.5px;">
+          <span class="uppercase font-semibold text-ember" style="letter-spacing:0.14em;">{category}</span>
+          <span class="text-stone">·</span>
+          <span class="text-stone">{readingTime}</span>
+        </div>
+        <h3 class="h3 mb-2" style="font-size:20px;">
+          <a href={href} class="hover:text-deep-moss transition-colors">{title}</a>
+        </h3>
+        <p class="text-stone mb-4" style="font-size:15px;line-height:1.6;">{description}</p>
+        <div class="mt-auto pt-3 border-t border-line flex items-center justify-between" style="font-size:12.5px;">
+          <span class="text-stone">{author}</span>
+          <span class="text-stone">{formatDate(pubDate)}</span>
+        </div>
+      </div>
+    </article>
+  )
+}

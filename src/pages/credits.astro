@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+
+// Photography credits. All field photographs are the client's own (supplied
+// July 2026). Add individual photographer credits here as needed — see
+// src/data/images.ts for the image map.
+const credits = [
+  { role: 'Rangeland, herd, biomonitoring & veld photography', source: 'Grazing Concepts', note: 'Field photographs taken on Grazing Concepts programmes across the Midlands, Zimbabwe.' },
+];
+---
+
+<BaseLayout title="Credits" description="Photography and image credits for the Grazing Concepts website.">
+  <section class="section bg-bone">
+    <div class="shell">
+      <Eyebrow class="mb-5">Credits</Eyebrow>
+      <h1 class="h1 mb-8" style="font-size:clamp(32px,5vw,52px);">Photography &amp; credits</h1>
+      <p class="text-stone measure mb-10">
+        Field photographs lead this site, taken on Grazing Concepts programmes across the Midlands.
+      </p>
+      <ul class="border-t border-line max-w-2xl">
+        {
+          credits.map((c) => (
+            <li class="py-5 border-b border-line">
+              <p class="font-semibold text-charcoal">{c.role}</p>
+              <p class="text-stone" style="font-size:15px;">{c.source} — {c.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

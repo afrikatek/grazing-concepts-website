@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grazingconcepts.africa/sitemap-index.xml

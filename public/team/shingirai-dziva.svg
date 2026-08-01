@@ -1,0 +1,7 @@
+<!-- TODO: replace with real portrait at public/team/shingirai-dziva.jpg and update src/data/site.ts -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Portrait placeholder">
+  <rect width="600" height="720" fill="#2B291F" />
+  <circle cx="300" cy="290" r="120" fill="#4A4636" />
+  <path d="M120 720 C 120 560, 220 470, 300 470 C 380 470, 480 560, 480 720 Z" fill="#4A4636" />
+  <text x="300" y="660" text-anchor="middle" font-family="Archivo, sans-serif" font-size="22" fill="#A9B47F" letter-spacing="2">SHINGIRAI DZIVA</text>
+</svg>

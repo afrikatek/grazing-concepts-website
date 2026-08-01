@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Partners from '../components/Partners.astro';
+import { team } from '../data/site';
+import { images } from '../data/images';
+
+const verbs = [
+  { title: 'Nurture', body: 'Sustainability in the options we offer.' },
+  { title: 'Recognise', body: 'That wealth and the quality of our living experience depend on nature.' },
+  { title: 'Create', body: 'Customised regenerating solutions for each entity or programme.' },
+  { title: 'Develop', body: 'Cutting-edge programmes covering the livestock–wildlife interface and its value chains.' },
+];
+
+const ourWay = [
+  {
+    num: '01',
+    title: 'Fairness, respect and transparency',
+    body: 'The values are not on a poster. Every engagement is priced plainly, every finding is shared with the people it concerns, and we say when we are not the right fit.',
+  },
+  {
+    num: '02',
+    title: 'Continuous learning',
+    body: 'We belong to a global community of practice and keep our accreditation current — because the land keeps teaching, and the methods keep improving.',
+  },
+  {
+    num: '03',
+    title: 'Focused engagement',
+    body: 'We take on the work we can do well. Fewer clients, deeper on each one, on the ground rather than in a report.',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="A small team applying holistic management across commercial and communal landscapes in Zimbabwe. Meet Grazing Concepts."
+>
+  <PageHero
+    title="A small team with a long memory of the land."
+    serif="Grazing Concepts facilitates the sustainable coexistence of livestock in nature to stimulate prosperous societies."
+  />
+
+  <!-- Our context + verbs -->
+  <section class="section bg-bone">
+    <div class="shell grid gap-14 lg:grid-cols-2 lg:gap-20 items-start">
+      <div>
+        <Eyebrow class="mb-5">Our context</Eyebrow>
+        <h2 class="h2 mb-6">Why we exist</h2>
+        <div class="space-y-5 text-ink measure">
+          <p>
+            We are a training, consultancy and monitoring company working where cattle, wildlife and
+            communities share the same ground. Most of the landscapes we work in are not failing for
+            lack of care — they are failing for lack of a plan the managers own.
+          </p>
+          <p>
+            So our work is as much about people and decisions as it is about grass. We bring the
+            international methodology; the herds, the households and the judgement are Zimbabwean.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 border-t border-l border-line">
+        {
+          verbs.map((v) => (
+            <div class="border-b border-r border-line p-6 sm:p-8">
+              <h3 class="h3 mb-3" style="font-size:22px;">{v.title}</h3>
+              <p class="text-stone" style="font-size:15px;line-height:1.55;">{v.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-width biomonitoring band -->
+  <section class="relative bg-charcoal">
+    <img
+      src={images.biomonitoring.src}
+      alt={images.biomonitoring.alt}
+      width="1600"
+      height="720"
+      loading="lazy"
+      decoding="async"
+      class="w-full object-cover"
+      style="max-height:60vh;opacity:0.72;"
+    />
+    <div class="absolute inset-0 flex items-end" style="background:linear-gradient(180deg,rgba(16,15,11,0.1),rgba(16,15,11,0.75));">
+      <div class="shell pb-10">
+        <figcaption class="serif text-bone" style="font-size:clamp(19px,2.2vw,26px);max-width:44ch;">
+          Short-term biomonitoring with agropastoral farmers — decisions made the same day the data
+          is read.
+        </figcaption>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our way -->
+  <section class="section bg-bone">
+    <div class="shell">
+      <Eyebrow class="mb-5">Our way</Eyebrow>
+      <h2 class="h2 mb-12">How we hold ourselves</h2>
+      <ol class="grid gap-px sm:grid-cols-3 bg-line border border-line">
+        {
+          ourWay.map((item) => (
+            <li class="bg-bone p-7 sm:p-8">
+              <span class="font-bold text-moss" style="font-size:34px;letter-spacing:-0.03em;">{item.num}</span>
+              <h3 class="h3 mt-4 mb-3" style="font-size:20px;">{item.title}</h3>
+              <p class="text-stone" style="font-size:15px;line-height:1.6;">{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section-tight bg-bone">
+    <div class="shell">
+      <Eyebrow class="mb-5">The team</Eyebrow>
+      <h2 class="h2 mb-12">Who you will actually work with</h2>
+      <div class="grid gap-8 md:grid-cols-2">
+        {
+          team.map((member) => (
+            <article class="border border-line bg-bone flex flex-col sm:flex-row">
+              <img
+                src={member.image}
+                alt={member.imageAlt}
+                width="280"
+                height="336"
+                loading="lazy"
+                decoding="async"
+                class="w-full sm:w-56 object-cover shrink-0"
+                style="aspect-ratio:5/6;"
+              />
+              <div class="p-6 sm:p-7 flex flex-col">
+                <h3 class="h3" style="font-size:22px;">{member.name}</h3>
+                <p class="eyebrow mt-2 mb-4" style="color:var(--color-bark);">{member.role}</p>
+                <p class="text-stone" style="font-size:14.5px;line-height:1.6;">{member.bio}</p>
+                <ul class="mt-5 pt-4 border-t border-line flex flex-col gap-1.5" style="font-size:13.5px;">
+                  {
+                    member.contacts.map((c) => (
+                      <li class="flex gap-2">
+                        <span class="text-stone shrink-0" style="min-width:64px;">{c.label}</span>
+                        {c.href ? (
+                          <a href={c.href} rel="noopener" class="text-deep-moss hover:text-ember transition-colors break-all">
+                            {c.value}
+                          </a>
+                        ) : (
+                          <span class="text-ink">{c.value}</span>
+                        )}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Partners />
+</BaseLayout>

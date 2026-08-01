@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import { site, nav, practice } from '../data/site';
+---
+
+<footer class="bg-charcoal text-bone">
+  <div class="shell section-tight grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <!-- Mission -->
+    <div>
+      <a href="/" class="flex items-center gap-3 mb-5" aria-label="Grazing Concepts — home">
+        <Logo size={48} />
+        <span class="font-bold" style="font-size:14px;letter-spacing:0.14em;">GRAZING CONCEPTS</span>
+      </a>
+      <p class="text-sage" style="font-size:15px;line-height:1.6;max-width:34ch;">
+        {site.mission}
+      </p>
+    </div>
+
+    <!-- Pages -->
+    <nav aria-label="Footer pages">
+      <h2 class="eyebrow eyebrow-dark mb-4">Pages</h2>
+      <ul class="flex flex-col gap-2.5" style="font-size:15px;">
+        {nav.map((i) => <li><a href={i.href} class="hover:text-sage transition-colors">{i.label}</a></li>)}
+        <li><a href="/contact" class="hover:text-sage transition-colors">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Practice -->
+    <div>
+      <h2 class="eyebrow eyebrow-dark mb-4">Practice</h2>
+      <ul class="flex flex-col gap-2.5 text-sage" style="font-size:15px;">
+        {practice.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h2 class="eyebrow eyebrow-dark mb-4">Find us</h2>
+      <address class="not-italic flex flex-col gap-2.5 text-sage" style="font-size:15px;line-height:1.5;">
+        <span>{site.address.street}<br />{site.address.locality}, {site.address.region}<br />{site.address.country}</span>
+        <a href={`tel:${site.phones[0].tel}`} class="hover:text-bone transition-colors">{site.phones[0].number}</a>
+        <a href={`mailto:${site.emails[0].address}`} class="hover:text-bone transition-colors">{site.emails[0].address}</a>
+      </address>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="shell py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sage" style="font-size:13px;">
+      <p>© 2026 Grazing Concepts. Gweru, Zimbabwe.</p>
+      <p style="letter-spacing:0.04em;">{site.values}</p>
+    </div>
+  </div>
+</footer>

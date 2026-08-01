@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Map from '../components/Map.astro';
+import { site } from '../data/site';
+
+// The form submits JSON to the Vercel Function /api/contact (api/contact.ts),
+// which verifies Cloudflare Turnstile and emails the enquiry via Resend.
+// PUBLIC_TURNSTILE_SITE_KEY is the public Turnstile site key (build-time). When
+// it's absent (e.g. local dev) the widget is skipped and the server skips
+// verification too, so the form still works.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+
+const needs = [
+  'Training for a farmer group',
+  'Grazing plan or rangeland consultancy',
+  'Monitoring, EOV or research',
+  'Livestock Hub or market access',
+  'Something else',
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Grazing Concepts is based in Gweru, Midlands Province, and works across Zimbabwe. Field visits welcome — call ahead."
+>
+  <PageHero
+    title="Come and see the grass."
+    sub="We are based in Gweru, Midlands Province, and work across Zimbabwe. Field visits are welcome — call ahead so we can be on the plot rather than in a truck."
+  />
+
+  <section class="section bg-bone">
+    <div class="shell grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 items-start">
+      <!-- Left: contact blocks -->
+      <div class="divide-y divide-line border-y border-line">
+        <div class="py-6">
+          <Eyebrow class="mb-3">Office</Eyebrow>
+          <address class="not-italic text-ink" style="font-size:16px;line-height:1.6;">
+            {site.address.street}<br />
+            {site.address.locality}, {site.address.region}<br />
+            {site.address.country}
+          </address>
+        </div>
+
+        <div class="py-6">
+          <Eyebrow class="mb-3">Phone</Eyebrow>
+          <ul class="flex flex-col gap-1.5" style="font-size:16px;">
+            {
+              site.phones.map((p) => (
+                <li>
+                  <a href={`tel:${p.tel}`} class="text-ink hover:text-deep-moss transition-colors">
+                    {p.number}
+                  </a>
+                  {site.phones.length > 1 && p.label === 'Primary' && (
+                    <span class="text-stone" style="font-size:13px;"> (primary)</span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="py-6">
+          <Eyebrow class="mb-3">Email</Eyebrow>
+          <ul class="flex flex-col gap-1.5" style="font-size:16px;">
+            {
+              site.emails.map((e) => (
+                <li>
+                  <a href={`mailto:${e.address}`} class="text-ink hover:text-deep-moss transition-colors break-all">
+                    {e.address}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="py-6">
+          <Eyebrow class="mb-3">Elsewhere</Eyebrow>
+          <a href={site.socials.linkedin} rel="noopener" target="_blank" class="link" style="font-size:16px;">
+            Mupenyu Mberi on LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="bg-white border border-line p-7 sm:p-9">
+        <!-- Success state (shown after a successful send) -->
+        <div id="form-success" class="hidden flex-col" style="min-height:380px;justify-content:center;">
+          <h2 class="h3 mb-3">Thank you — we have your enquiry.</h2>
+          <p class="text-stone" style="font-size:15.5px;line-height:1.65;">
+            We reply within two working days. Network permitting,
+            <a href={site.whatsapp.link} rel="noopener" target="_blank" class="link" style="font-size:15.5px;">WhatsApp</a>
+            is the fastest way to reach us.
+          </p>
+        </div>
+
+        <form id="contact-form" name="contact" method="POST" action="/api/contact" class="flex flex-col gap-5">
+          <!-- Honeypot: bots fill this hidden field; the function drops those -->
+          <input
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+            style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0;"
+          />
+
+          <div>
+            <label for="name" class="block font-semibold text-charcoal mb-2" style="font-size:14px;">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name"
+              class="w-full px-4 py-3 bg-bone border border-line text-ink" style="font-size:16px;" />
+          </div>
+
+          <div>
+            <label for="contact" class="block font-semibold text-charcoal mb-2" style="font-size:14px;">Phone or email</label>
+            <input id="contact" name="contact" type="text" required
+              class="w-full px-4 py-3 bg-bone border border-line text-ink" style="font-size:16px;" />
+          </div>
+
+          <div>
+            <label for="need" class="block font-semibold text-charcoal mb-2" style="font-size:14px;">What do you need?</label>
+            <select id="need" name="need" required
+              class="w-full px-4 py-3 bg-bone border border-line text-ink" style="font-size:16px;">
+              <option value="" disabled selected>Choose one…</option>
+              {needs.map((n) => <option value={n}>{n}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="land" class="block font-semibold text-charcoal mb-2" style="font-size:14px;">
+              Where is the land, and how big?
+            </label>
+            <input id="land" name="land" type="text" placeholder="District, hectares, herd size"
+              class="w-full px-4 py-3 bg-bone border border-line text-ink" style="font-size:16px;" />
+          </div>
+
+          <div>
+            <label for="message" class="block font-semibold text-charcoal mb-2" style="font-size:14px;">Message</label>
+            <textarea id="message" name="message" rows="5"
+              class="w-full px-4 py-3 bg-bone border border-line text-ink" style="font-size:16px;"></textarea>
+          </div>
+
+          {turnstileSiteKey && (
+            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-size="flexible"></div>
+          )}
+
+          <button id="form-submit" type="submit" class="btn btn-moss w-full" style="padding:16px;">Send enquiry</button>
+
+          <p id="form-error" class="hidden" style="font-size:13.5px;line-height:1.6;color:var(--color-ember);">
+            Something went wrong sending your enquiry. Please try again, or
+            <a href={site.whatsapp.link} rel="noopener" target="_blank" class="link" style="font-size:13.5px;">reach us on WhatsApp</a>.
+          </p>
+
+          <p class="text-stone" style="font-size:13.5px;line-height:1.6;">
+            We reply within two working days. Network permitting,
+            <a href={site.whatsapp.link} rel="noopener" target="_blank" class="link" style="font-size:13.5px;">WhatsApp is fastest</a>.
+          </p>
+          <noscript>
+            <p class="text-stone" style="font-size:13.5px;">
+              This form needs JavaScript. Please email
+              <a href={`mailto:${site.emails[0].address}`} class="link" style="font-size:13.5px;">{site.emails[0].address}</a>
+              or message us on WhatsApp.
+            </p>
+          </noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <Map />
+
+  {turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  )}
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const successEl = document.getElementById('form-success');
+    const errorEl = document.getElementById('form-error');
+    const submitBtn = document.getElementById('form-submit') as HTMLButtonElement | null;
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      errorEl?.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+
+      const data = new FormData(form);
+      const payload = {
+        name: String(data.get('name') ?? ''),
+        contact: String(data.get('contact') ?? ''),
+        need: String(data.get('need') ?? ''),
+        land: String(data.get('land') ?? ''),
+        message: String(data.get('message') ?? ''),
+        website: String(data.get('website') ?? ''),
+        'cf-turnstile-response': String(data.get('cf-turnstile-response') ?? ''),
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const body = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (!res.ok || !body.ok) throw new Error('send_failed');
+
+        form.classList.add('hidden');
+        successEl?.classList.remove('hidden');
+        successEl?.classList.add('flex');
+        successEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        errorEl?.classList.remove('hidden');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send enquiry';
+        }
+        // Reset the Turnstile widget so the user can retry.
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+  </script>
+</BaseLayout>

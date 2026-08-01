@@ -1,0 +1,35 @@
+---
+interface Props {
+  categories: string[];
+  active?: string | null;
+}
+const { categories, active = null } = Astro.props;
+const slug = (c: string) => c.toLowerCase();
+---
+
+<nav class="flex flex-wrap gap-2.5" aria-label="Filter journal by category">
+  <a
+    href="/journal"
+    aria-current={active === null ? 'true' : undefined}
+    class="px-4 py-2 border text-sm font-semibold transition-colors"
+    style={active === null
+      ? 'background:var(--color-charcoal);color:var(--color-bone);border-color:var(--color-charcoal);'
+      : 'border-color:var(--color-line);color:var(--color-stone);'}
+  >
+    All
+  </a>
+  {
+    categories.map((c) => (
+      <a
+        href={`/journal/category/${slug(c)}`}
+        aria-current={active === c ? 'true' : undefined}
+        class="px-4 py-2 border text-sm font-semibold transition-colors hover:border-moss"
+        style={active === c
+          ? 'background:var(--color-charcoal);color:var(--color-bone);border-color:var(--color-charcoal);'
+          : 'border-color:var(--color-line);color:var(--color-stone);'}
+      >
+        {c}
+      </a>
+    ))
+  }
+</nav>

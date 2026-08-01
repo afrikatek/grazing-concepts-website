@@ -1,0 +1,27 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { eovPillars } from '../data/site';
+
+interface Props {
+  heading?: string;
+}
+const { heading = 'Proof, not promises.' } = Astro.props;
+---
+
+<section class="bg-deep-moss text-bone">
+  <div class="shell section">
+    <Eyebrow dark class="mb-5">Ecological Outcome Verification</Eyebrow>
+    <h2 class="h2 text-bone mb-12" style="max-width:22ch;">{heading}</h2>
+    <div class="grid gap-px sm:grid-cols-3 bg-white/15">
+      {
+        eovPillars.map((pillar) => (
+          <div class="bg-deep-moss pt-8 sm:pr-8">
+            <div class="h-[3px] w-14 bg-sage mb-6" />
+            <h3 class="h3 text-bone mb-3" style="font-size:22px;">{pillar.title}</h3>
+            <p class="text-bone/85" style="font-size:15.5px;line-height:1.6;max-width:34ch;">{pillar.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+/*
+  Testimonials slot — intentionally ships NOTHING until real client quotes are
+  collected. No placeholder praise. When quotes exist, populate `testimonials`
+  with the shape below and remove the early return.
+
+  Data shape:
+    interface Testimonial {
+      quote: string;      // the client's words, verbatim
+      name: string;       // attributed person
+      role: string;       // e.g. "Chairperson, Somewhere Grazing Scheme"
+      place?: string;     // district / ranch
+    }
+
+  const testimonials: Testimonial[] = [];
+*/
+const testimonials: never[] = [];
+if (testimonials.length === 0) return;
+---
+
+<!-- Rendered only once real testimonials are supplied. -->
+<section class="section bg-sand">
+  <div class="shell">
+    <slot />
+  </div>
+</section>

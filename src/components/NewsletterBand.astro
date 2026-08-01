@@ -1,0 +1,43 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { site } from '../data/site';
+/*
+  The site's single newsletter ask — inline, never a pop-up.
+  Posts to Formspree when PUBLIC_FORMSPREE_ENDPOINT is set, otherwise falls back
+  to a mailto: subscribe. No interstitials, no cookie theatre.
+*/
+const endpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || '';
+const action = endpoint || `mailto:${site.emails[0].address}?subject=Season%20letter%20signup`;
+---
+
+<section class="section-tight bg-sand border-y border-line">
+  <div class="shell grid gap-8 lg:grid-cols-2 lg:gap-16 items-center">
+    <div>
+      <Eyebrow class="mb-4">The season letter</Eyebrow>
+      <h2 class="h2 mb-4">Get the season letter</h2>
+      <p class="text-stone measure">
+        One email at the start of each grazing season: what to watch for, what we are seeing, where
+        we are training next.
+      </p>
+    </div>
+    <form
+      class="flex flex-col sm:flex-row gap-3"
+      action={action}
+      method={endpoint ? 'POST' : 'GET'}
+      enctype={endpoint ? undefined : 'text/plain'}
+    >
+      <label for="season-email" class="sr-only">Your email address</label>
+      <input
+        id="season-email"
+        type="email"
+        name="email"
+        required
+        placeholder="you@farm.co.zw"
+        autocomplete="email"
+        class="flex-1 px-4 py-3 bg-bone border border-line text-ink"
+        style="font-size:15px;"
+      />
+      <button type="submit" class="btn btn-moss whitespace-nowrap">Sign me up</button>
+    </form>
+  </div>
+</section>

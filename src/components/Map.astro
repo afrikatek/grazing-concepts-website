@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site';
+
+/*
+  Keyless OpenStreetMap embed — no API key required. Coordinates live in
+  src/data/site.ts (site.geo) so the exact surveyed plot can be dropped in later.
+  A Leaflet + OSM-tiles alternative (for a custom pin style) is documented as an
+  HTML comment at the bottom of this component.
+*/
+
+const { lat, lng, bbox } = site.geo;
+const embedSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`;
+const directions = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=15/${lat}/${lng}`;
+---
+
+<section class="bg-bone border-t border-line">
+  <div class="shell section-tight">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <h2 class="h2">Plot 455 Rubi Block, Gweru</h2>
+      <a href={directions} rel="noopener" target="_blank" class="link">Open directions →</a>
+    </div>
+  </div>
+  <div class="w-full border-y border-line">
+    <iframe
+      src={embedSrc}
+      title="Map of Grazing Concepts, Gweru"
+      loading="lazy"
+      style="width:100%;height:460px;border:0;display:block;"
+    ></iframe>
+  </div>
+</section>
+
+<!--
+  Leaflet + OSM tiles alternative — enable when a custom pin style is wanted.
+  Install leaflet ( npm i leaflet && npm i -D @types/leaflet ), then replace the
+  <iframe> above with a container and this client script:
+
+    <div id="map" style="height:460px"></div>
+    <script>
+      // import 'leaflet/dist/leaflet.css';
+      // import L from 'leaflet';
+      // const map = L.map('map').setView([-19.4614, 29.8022], 13);
+      // L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      //   attribution: '(c) OpenStreetMap contributors',
+      // }).addTo(map);
+      // L.marker([-19.4614, 29.8022]).addTo(map).bindPopup('Grazing Concepts');
+    </script>
+-->
+

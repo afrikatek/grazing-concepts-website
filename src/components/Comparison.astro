@@ -1,0 +1,69 @@
+---
+import { images } from '../data/images';
+
+/*
+  "One fence line, two managements".
+  Ships as a hard side-by-side pair with caption chips — the no-JS baseline.
+  A progressive drag-slider enhancement is layered on in the <script> below and
+  degrades gracefully to the side-by-side layout when JS is unavailable.
+
+  TODO: replace both images with a matched pair from one monitored site —
+  same transect, same month, different year.
+*/
+const before = images.veldGrass;
+const after = images.veldTall;
+---
+
+<figure class="comparison" data-comparison>
+  <div class="grid grid-cols-2 gap-0" style="gap:3px;background:var(--color-charcoal);">
+    <!-- Before -->
+    <div class="relative">
+      <img
+        src={before.src}
+        alt="Continuous grazing: sparse cover along the boundary"
+        width="800"
+        height="600"
+        loading="lazy"
+        decoding="async"
+        class="w-full object-cover"
+        style="aspect-ratio:4/3;"
+      />
+      <figcaption
+        class="absolute bottom-0 left-0 bg-charcoal text-bone px-4 py-2"
+        style="font-size:12px;letter-spacing:0.06em;"
+      >
+        Before · continuous grazing
+      </figcaption>
+    </div>
+    <!-- After -->
+    <div class="relative">
+      <img
+        src={after.src}
+        alt="Four seasons of planned grazing: recovered cover along the boundary"
+        width="800"
+        height="600"
+        loading="lazy"
+        decoding="async"
+        class="w-full object-cover"
+        style="aspect-ratio:4/3;"
+      />
+      <figcaption
+        class="absolute bottom-0 left-0 bg-deep-moss text-bone px-4 py-2"
+        style="font-size:12px;letter-spacing:0.06em;"
+      >
+        After · four seasons of planning
+      </figcaption>
+    </div>
+  </div>
+</figure>
+
+<!--
+  Optional progressive drag-slider. Intentionally minimal and unobtrusive.
+  If it fails or JS is off, the static side-by-side above remains fully usable.
+  Left commented as an enhancement to enable later without touching layout:
+
+  <script>
+    // Wrap the two images in an overlay clip and drive it with a range input.
+    // Kept out of the initial build to honour the "no client JS" performance rule.
+  </script>
+-->

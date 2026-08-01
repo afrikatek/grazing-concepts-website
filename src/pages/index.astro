@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import EovBand from '../components/EovBand.astro';
+import Comparison from '../components/Comparison.astro';
+import Partners from '../components/Partners.astro';
+import JournalCard from '../components/JournalCard.astro';
+import { team } from '../data/site';
+import { images } from '../data/images';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const latest = posts.slice(0, 3);
+const founder = team[0];
+
+const credentials = [
+  { stat: '15+', body: 'Years applying regenerative practice across commercial and communal landscapes in Zimbabwe.' },
+  { stat: 'EOV', body: 'Accredited Ecological Outcome Verification monitoring for the Land to Market programme.' },
+  { stat: 'Research', body: 'Spatial and data science capability built into every monitoring and research engagement.' },
+];
+
+const serviceCards = [
+  {
+    title: 'Training',
+    body: 'Courses from whole-community decision making to holistic planned grazing and biomonitoring — run on your land, with your people.',
+    image: images.biomonitoring,
+    href: '/services#training',
+  },
+  {
+    title: 'Consultancy',
+    body: 'Grazing and land plans for shared landscapes: recovery periods, water logic, the wildlife interface and market access, on one chart.',
+    image: images.goatsKraal,
+    href: '/services#consultancy',
+  },
+  {
+    title: 'Monitoring & Research',
+    body: 'Fixed transects, seasonal readings, EOV for Land to Market, and field research feeding findings back to the community.',
+    image: images.veldTall,
+    href: '/services#monitoring',
+  },
+];
+---
+
+<BaseLayout title="Home">
+  <!-- Hero -->
+  <section class="relative bg-charcoal text-bone overflow-hidden">
+    <img
+      src={images.cattleHerd.src}
+      alt={images.cattleHerd.alt}
+      fetchpriority="high"
+      decoding="async"
+      class="absolute inset-0 w-full h-full object-cover"
+      style="opacity:0.6;"
+    />
+    <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(16,15,11,0.55) 0%, rgba(16,15,11,0.35) 45%, rgba(16,15,11,0.85) 100%);"></div>
+    <div class="shell relative" style="padding-block:clamp(120px,20vh,220px);">
+      <div class="max-w-3xl" style="margin-top:clamp(40px,10vh,120px);">
+        <Eyebrow dark class="mb-6">Training · Consultancy · Monitoring · Gweru, Zimbabwe</Eyebrow>
+        <h1 class="h1 text-bone">We make livestock and nature profitable together.</h1>
+        <p class="lead text-bone/90 mt-7 measure">
+          Grazing Concepts is a training, consulting and sustainable-solutions company for shared
+          landscapes — rangelands where cattle, wildlife and communities have to succeed at the same
+          time.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-9">
+          <a href="/services" class="btn btn-moss">Explore our services</a>
+          <a href="/contact" class="btn btn-outline">Book a farm assessment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credential strip -->
+  <section class="bg-charcoal text-bone border-t border-white/10">
+    <div class="shell grid sm:grid-cols-3 gap-px bg-white/10">
+      {
+        credentials.map((c) => (
+          <div class="bg-charcoal py-10 sm:pr-8 flex flex-col">
+            <span class="font-bold text-sage" style="font-size:clamp(40px,5vw,56px);line-height:1;letter-spacing:-0.03em;">
+              {c.stat}
+            </span>
+            <span class="text-bone/80 mt-4" style="font-size:15px;line-height:1.55;max-width:32ch;">{c.body}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Our context -->
+  <section class="section bg-bone">
+    <div class="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <Eyebrow class="mb-5">Our context</Eyebrow>
+        <h2 class="h2">Shared landscapes need shared decisions.</h2>
+      </div>
+      <div>
+        <blockquote class="serif text-bark mb-8" style="font-size:clamp(21px,2.4vw,27px);line-height:1.35;">
+          “We belong to a community of practice that exists to bring regenerating to life —
+          harnessing insights, supporting shifting mindsets, and evolving our work so that we
+          unleash potential.”
+        </blockquote>
+        <div class="space-y-5 text-ink measure">
+          <p>
+            Land degradation is rarely a shortage of effort. It is a problem of timing, planning and
+            decisions — animals in the wrong place, for too long, at the wrong time of year. The herd
+            is the most powerful tool we have for healing a landscape, and the community is the
+            manager that points it. Get the decision-making right and the same cattle that damaged
+            the veld begin to rebuild it.
+          </p>
+          <p>
+            We work at every scale that logic applies to: a single ranch tightening its grazing plan,
+            a communal scheme learning to move stock together, or a district programme aligning
+            dozens of herds, households and a market at once.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three service cards -->
+  <section class="section-tight bg-bone">
+    <div class="shell">
+      <div class="grid gap-8 md:grid-cols-3">
+        {
+          serviceCards.map((card) => (
+            <article class="flex flex-col bg-bone border border-line" style="border-top:3px solid var(--color-charcoal);">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                width="600"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                class="w-full object-cover"
+                style="aspect-ratio:3/2;"
+              />
+              <div class="p-7 flex flex-col flex-1">
+                <h3 class="h3 mb-3">{card.title}</h3>
+                <p class="text-stone mb-6" style="font-size:15.5px;line-height:1.6;">{card.body}</p>
+                <a href={card.href} class="link self-start mt-auto">See what's involved →</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EOV band -->
+  <EovBand />
+
+  <!-- Founder feature -->
+  <section class="section bg-bone">
+    <div class="shell grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+      <!-- TODO: swap in a portrait of Mupenyu Mberi when available -->
+      <img
+        src={images.goatsKraal.src}
+        alt={images.goatsKraal.alt}
+        width="600"
+        height="720"
+        loading="lazy"
+        decoding="async"
+        class="w-full object-cover border border-line"
+        style="aspect-ratio:5/6;max-width:520px;"
+      />
+      <div>
+        <Eyebrow class="mb-5">The founder</Eyebrow>
+        <h2 class="h2 mb-6">{founder.name}</h2>
+        <p class="text-ink measure mb-7">{founder.bio}</p>
+        <blockquote class="serif text-bark mb-8" style="font-size:clamp(20px,2.2vw,25px);line-height:1.35;max-width:36ch;">
+          “When farmers can read their own land, the decisions get better every single season.”
+        </blockquote>
+        <a href="/about" class="btn btn-charcoal">Meet the team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- One fence line, two managements -->
+  <section class="section-tight bg-sand border-y border-line">
+    <div class="shell">
+      <div class="max-w-2xl mb-10">
+        <Eyebrow class="mb-5">The argument, made at the boundary</Eyebrow>
+        <h2 class="h2 mb-5">One fence line, two managements</h2>
+        <p class="text-stone measure">
+          The argument for planned grazing is not made in a slide deck. It is made at the boundary,
+          in the same rainfall, in the same season.
+        </p>
+      </div>
+      <Comparison />
+    </div>
+  </section>
+
+  <!-- Latest journal -->
+  <section class="section bg-bone">
+    <div class="shell">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <Eyebrow class="mb-5">Field Journal</Eyebrow>
+          <h2 class="h2">What the land is telling us</h2>
+        </div>
+        <a href="/journal" class="link">All posts →</a>
+      </div>
+      <div class="grid gap-8 md:grid-cols-3">
+        {latest.map((post) => <JournalCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <Partners />
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+/**
+ * Brand seal — the client's circular "Grazing Concepts" badge.
+ * The supplied artwork sits on a solid black field, so we clip it to a circle
+ * (clip-path, which the global radius:0 rule can't touch) to drop the corner
+ * squares. It is only ever shown on Charcoal/Bone-dark surfaces, where the
+ * black inside the circle blends away — per the brand's placement rule.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 52, class: className = '' } = Astro.props;
+---
+
+<img
+  src="/logo.jpeg"
+  width={size}
+  height={size}
+  alt="Grazing Concepts"
+  class={className}
+  style={`width:${size}px;height:${size}px;display:block;clip-path:circle(50%);`}
+  decoding="async"
+/>

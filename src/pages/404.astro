@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { nav } from '../data/site';
+---
+
+<BaseLayout title="Page not found" description="That page has wandered off the plan.">
+  <section class="bg-charcoal text-bone">
+    <div class="shell section flex flex-col items-start" style="min-height:60vh;justify-content:center;">
+      <Eyebrow dark class="mb-6">404</Eyebrow>
+      <h1 class="h1 text-bone measure">That page has wandered off the plan.</h1>
+      <p class="lead text-bone/85 mt-7 measure">
+        The link is broken or the page has moved. Here is the way back to solid ground.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-9">
+        <a href="/" class="btn btn-moss">Home</a>
+        {nav.slice(1).map((i) => <a href={i.href} class="btn btn-outline">{i.label}</a>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

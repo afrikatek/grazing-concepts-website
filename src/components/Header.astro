@@ -1,0 +1,122 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 bg-charcoal text-bone border-b border-white/10">
+  <div class="shell flex items-center justify-between gap-6" style="min-height:76px;">
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Grazing Concepts — home">
+      <Logo size={52} />
+      <span class="flex flex-col leading-none">
+        <span
+          class="font-bold text-bone"
+          style="font-size:15px;letter-spacing:0.14em;">GRAZING CONCEPTS</span>
+        <span class="serif text-sage" style="font-size:14px;margin-top:3px;"
+          >{site.tagline}</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="text-sm font-medium py-1 border-b-2 transition-colors"
+            style={`border-color:${isActive(item.href) ? 'var(--color-moss)' : 'transparent'};`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/contact" class="btn btn-moss" style="padding:11px 20px;">Contact us</a>
+    </nav>
+
+    <!-- Mobile toggle -->
+    <button
+      id="nav-toggle"
+      class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile full-screen drawer -->
+  <div
+    id="mobile-drawer"
+    class="fixed inset-0 z-50 bg-charcoal text-bone hidden flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site menu"
+  >
+    <div class="shell flex items-center justify-between" style="min-height:76px;">
+      <a href="/" class="flex items-center gap-3" aria-label="Grazing Concepts — home">
+        <Logo size={44} />
+        <span class="font-bold" style="font-size:14px;letter-spacing:0.14em;">GRAZING CONCEPTS</span>
+      </a>
+      <button
+        id="nav-close"
+        class="inline-flex items-center justify-center w-11 h-11 -mr-2"
+        aria-label="Close menu"
+      >
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <path d="M5 5l16 16M21 5L5 21" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+    <nav class="shell flex flex-col gap-2 mt-6" aria-label="Mobile">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="py-3 border-b border-white/10 font-semibold"
+            style="font-size:26px;letter-spacing:-0.01em;"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/contact" class="btn btn-moss mt-6 w-full" style="font-size:18px;padding:16px;">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const close = document.getElementById('nav-close');
+  const drawer = document.getElementById('mobile-drawer');
+
+  function setOpen(open: boolean) {
+    if (!drawer || !toggle) return;
+    drawer.classList.toggle('hidden', !open);
+    drawer.classList.toggle('flex', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      drawer.querySelector<HTMLAnchorElement>('a')?.focus();
+    } else {
+      toggle.focus();
+    }
+  }
+
+  toggle?.addEventListener('click', () => setOpen(true));
+  close?.addEventListener('click', () => setOpen(false));
+  drawer?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => setOpen(false))
+  );
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !drawer?.classList.contains('hidden')) setOpen(false);
+  });
+</script>

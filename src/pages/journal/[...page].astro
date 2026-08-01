@@ -1,0 +1,83 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import CategoryFilter from '../../components/CategoryFilter.astro';
+import NewsletterBand from '../../components/NewsletterBand.astro';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  return paginate(posts, { pageSize: 9 });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<CollectionEntry<'journal'>>;
+}
+const { page } = Astro.props;
+
+const allPosts = await getCollection('journal', ({ data }) => !data.draft);
+const categories = [...new Set(allPosts.map((p) => p.data.category))].sort();
+
+const featured = allPosts.find((p) => p.data.featured);
+const onFirstPage = page.currentPage === 1;
+// On page one, promote the featured post to its own card and drop it from the grid.
+const gridPosts =
+  onFirstPage && featured
+    ? page.data.filter((p) => p.id !== featured.id)
+    : page.data;
+---
+
+<BaseLayout
+  title="Field Journal"
+  description="Season notes, monitoring results and training write-ups from Grazing Concepts. Written for farmers first."
+>
+  <PageHero
+    title="What the land is telling us."
+    sub="Season notes, monitoring results, training write-ups and the occasional argument about stocking rates. Written for farmers first."
+  />
+
+  <section class="section bg-bone">
+    <div class="shell">
+      <div class="mb-12">
+        <CategoryFilter categories={categories} active={null} />
+      </div>
+
+      {onFirstPage && featured && (
+        <div class="mb-14">
+          <JournalCard post={featured} featured />
+        </div>
+      )}
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {gridPosts.map((post) => <JournalCard post={post} />)}
+      </div>
+
+      {
+        page.lastPage > 1 && (
+          <nav class="flex items-center justify-between mt-16 pt-8 border-t border-line" aria-label="Pagination">
+            {page.url.prev ? (
+              <a href={page.url.prev} class="link">← Newer</a>
+            ) : (
+              <span aria-hidden="true" />
+            )}
+            <span class="text-stone" style="font-size:14px;">
+              Page {page.currentPage} of {page.lastPage}
+            </span>
+            {page.url.next ? (
+              <a href={page.url.next} class="link">Older →</a>
+            ) : (
+              <span aria-hidden="true" />
+            )}
+          </nav>
+        )
+      }
+    </div>
+  </section>
+
+  <NewsletterBand />
+</BaseLayout>

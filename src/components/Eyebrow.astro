@@ -1,0 +1,9 @@
+---
+interface Props {
+  dark?: boolean;
+  class?: string;
+}
+const { dark = false, class: className = '' } = Astro.props;
+---
+
+<p class={`eyebrow ${dark ? 'eyebrow-dark' : ''} ${className}`}><slot /></p>

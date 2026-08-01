@@ -1,0 +1,210 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { formatDate, isoDate } from '../../utils/format';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (async () => {
+  const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prev: posts[i + 1] ?? null, // older
+      next: posts[i - 1] ?? null, // newer
+      related: posts.filter((p) => p.id !== post.id && p.data.category === post.data.category).slice(0, 3),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, prev, next, related } = Astro.props;
+const { title, description, category, pubDate, author, heroImage, heroAlt, readingTime } = post.data;
+const { Content } = await render(post);
+
+const url = new URL(`/journal/${post.id}`, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: isoDate(pubDate),
+  author: { '@type': 'Person', name: author },
+  publisher: { '@id': `${site.url}/#organization` },
+  articleSection: category,
+  image: heroImage,
+  mainEntityOfPage: url,
+};
+
+const share = [
+  { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}` },
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+  { label: 'Email', href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}` },
+];
+
+const relatedOrRecent =
+  related.length > 0
+    ? related
+    : [prev, next].filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+
+<BaseLayout title={title} description={description} ogImage={heroImage} jsonLd={jsonLd}>
+  <article>
+    <!-- Post header -->
+    <header class="bg-charcoal text-bone">
+      <div class="shell" style="padding-block:clamp(48px,7vw,80px);">
+        <div class="prose-measure">
+          <div class="flex items-center gap-3 flex-wrap mb-6" style="font-size:12px;">
+            <a
+              href={`/journal/category/${category.toLowerCase()}`}
+              class="uppercase font-semibold text-sage hover:text-bone transition-colors"
+              style="letter-spacing:0.14em;">{category}</a>
+            <span class="text-bone/40">·</span>
+            <time datetime={isoDate(pubDate)} class="text-bone/70">{formatDate(pubDate)}</time>
+            <span class="text-bone/40">·</span>
+            <span class="text-bone/70">{author}</span>
+            <span class="text-bone/40">·</span>
+            <span class="text-bone/70">{readingTime}</span>
+          </div>
+          <h1 class="h1 text-bone" style="font-size:clamp(32px,5vw,58px);">{title}</h1>
+          <p class="lead text-bone/85 mt-6">{description}</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero image -->
+    <img
+      src={heroImage}
+      alt={heroAlt}
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      decoding="async"
+      class="w-full object-cover border-b border-line"
+      style="max-height:60vh;aspect-ratio:16/9;"
+    />
+
+    <!-- Body -->
+    <div class="section bg-bone">
+      <div class="shell">
+        <div class="post-body prose-measure mx-auto">
+          <Content />
+        </div>
+
+        <!-- Share -->
+        <div class="prose-measure mx-auto mt-14 pt-8 border-t border-line flex flex-wrap items-center gap-4">
+          <span class="eyebrow" style="color:var(--color-bark);">Share</span>
+          {
+            share.map((s) => (
+              <a href={s.href} rel="noopener" target="_blank" class="link" style="font-size:14px;">
+                {s.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Prev / next -->
+    {(prev || next) && (
+      <nav class="bg-bone border-t border-line" aria-label="More posts">
+        <div class="shell grid sm:grid-cols-2">
+          {next ? (
+            <a href={`/journal/${next.id}`} class="p-8 sm:border-r border-line group hover:bg-sand transition-colors">
+              <span class="eyebrow" style="color:var(--color-bark);">← Newer</span>
+              <p class="h3 mt-3 group-hover:text-deep-moss transition-colors" style="font-size:19px;">{next.data.title}</p>
+            </a>
+          ) : (
+            <span class="p-8 sm:border-r border-line" aria-hidden="true" />
+          )}
+          {prev ? (
+            <a href={`/journal/${prev.id}`} class="p-8 group hover:bg-sand transition-colors text-right">
+              <span class="eyebrow" style="color:var(--color-bark);">Older →</span>
+              <p class="h3 mt-3 group-hover:text-deep-moss transition-colors" style="font-size:19px;">{prev.data.title}</p>
+            </a>
+          ) : (
+            <span class="p-8" aria-hidden="true" />
+          )}
+        </div>
+      </nav>
+    )}
+
+    <!-- Related -->
+    {relatedOrRecent.length > 0 && (
+      <section class="section bg-bone border-t border-line">
+        <div class="shell">
+          <h2 class="h2 mb-10" style="font-size:28px;">Keep reading</h2>
+          <div class="grid gap-8 md:grid-cols-3">
+            {relatedOrRecent.map((p) => <JournalCard post={p} />)}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style is:global>
+  /* Post prose — 68ch measure, Newsreader italic drop-in quotes ------------ */
+  .post-body {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+  .post-body > * + * {
+    margin-top: 1.4em;
+  }
+  .post-body h2 {
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-top: 2em;
+  }
+  .post-body h3 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 1.6em;
+  }
+  .post-body a {
+    color: var(--color-deep-moss);
+    border-bottom: 2px solid var(--color-moss);
+    font-weight: 600;
+  }
+  .post-body a:hover {
+    color: var(--color-ember);
+  }
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.4em;
+  }
+  .post-body ul {
+    list-style: disc;
+  }
+  .post-body ol {
+    list-style: decimal;
+  }
+  .post-body li + li {
+    margin-top: 0.5em;
+  }
+  .post-body strong {
+    color: var(--color-charcoal);
+    font-weight: 700;
+  }
+  .post-body blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-bark);
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.35;
+    border-left: 3px solid var(--color-bark);
+    padding-left: 1em;
+    margin-block: 1.8em;
+  }
+  .post-body blockquote p {
+    margin: 0;
+  }
+</style>

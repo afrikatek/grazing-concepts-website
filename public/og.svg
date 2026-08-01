@@ -1,0 +1,12 @@
+<!-- Open Graph card placeholder. TODO: export a 1200×630 PNG (public/og.png) and point ogImage at it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Grazing Concepts">
+  <rect width="1200" height="630" fill="#100F0B" />
+  <rect x="0" y="0" width="1200" height="8" fill="#7C8A45" />
+  <g transform="translate(90,150)">
+    <circle cx="70" cy="70" r="68" fill="none" stroke="#7C8A45" stroke-width="3" />
+    <path d="M70 30 C 51 45, 49 100, 70 118 C 91 100, 89 45, 70 30 Z" fill="#7C8A45" />
+  </g>
+  <text x="90" y="360" font-family="Archivo, sans-serif" font-weight="800" font-size="72" fill="#F6F2E7" letter-spacing="-1.5">Grazing Concepts</text>
+  <text x="92" y="418" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#A9B47F">Livestock partnering with nature</text>
+  <text x="90" y="540" font-family="Archivo, sans-serif" font-weight="600" font-size="22" fill="#A9B47F" letter-spacing="4">TRAINING · CONSULTANCY · MONITORING · GWERU, ZIMBABWE</text>
+</svg>

@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import JournalCard from '../../../components/JournalCard.astro';
+import CategoryFilter from '../../../components/CategoryFilter.astro';
+import NewsletterBand from '../../../components/NewsletterBand.astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('journal', ({ data }) => !data.draft);
+  const categories = [...new Set(posts.map((p) => p.data.category))];
+  return categories.map((category) => ({
+    params: { category: category.toLowerCase() },
+    props: { category },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  category: string;
+}
+const { category } = Astro.props;
+
+const allPosts = await getCollection('journal', ({ data }) => !data.draft);
+const categories = [...new Set(allPosts.map((p) => p.data.category))].sort();
+const posts = allPosts
+  .filter((p) => p.data.category === category)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title={`Field Journal — ${category}`}
+  description={`Grazing Concepts field notes filed under ${category}.`}
+>
+  <PageHero title="What the land is telling us." sub={`Filed under ${category}.`} />
+
+  <section class="section bg-bone">
+    <div class="shell">
+      <div class="mb-12">
+        <CategoryFilter categories={categories} active={category} />
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => <JournalCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <NewsletterBand />
+</BaseLayout>

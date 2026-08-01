@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import EovBand from '../components/EovBand.astro';
+import { trainingCourses, engagementSteps } from '../data/site';
+
+const consultancy = [
+  {
+    title: 'Rangeland solutions',
+    body: 'Development of grazing and land plans for shared landscapes, including wildlife interface and water infrastructure logic.',
+  },
+  {
+    title: 'Regenerative integration',
+    body: 'Incorporating regenerative and holistic practice into existing entities, policies and programme designs.',
+  },
+  {
+    title: 'Value chain connectivity',
+    body: 'Whole value-chain work for the livestock sector, from animal welfare standards to market access.',
+  },
+];
+
+const valueChain = [
+  'Connect farmers to markets that recognise their regenerating efforts.',
+  'Source livestock nutrition support — feeds, supplements, hay bales.',
+  'Source livestock health products, with advice on when they are and are not needed.',
+];
+
+const monitoring = [
+  {
+    title: 'Biodiversity',
+    body: 'Species presence, ground cover and the return of the small life — including the dung beetles that signal a working system.',
+  },
+  {
+    title: 'Soil health',
+    body: 'Infiltration, litter, capping and organic matter — the difference between rain that soaks in and rain that runs off.',
+  },
+  {
+    title: 'Ecosystem function',
+    body: 'Water cycle, mineral cycle, energy flow and community dynamics read together, the way Ecological Outcome Verification requires.',
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="Training, consultancy, value-chain solutions and EOV monitoring for regenerative rangelands. Every engagement starts with a context assessment on your land."
+>
+  <PageHero
+    title="Training, consultancy, value chains and verification."
+    sub="Engagements run from a two-day community workshop to a multi-season monitoring programme. Every one starts with a context assessment on your land, with your people."
+  />
+
+  <!-- How an engagement runs -->
+  <section class="section-tight bg-sand border-b border-line">
+    <div class="shell">
+      <Eyebrow class="mb-8">How an engagement runs</Eyebrow>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          engagementSteps.map((step) => (
+            <div style="border-top:3px solid var(--color-charcoal);" class="pt-5">
+              <div class="flex items-baseline gap-3 mb-3">
+                <span class="font-bold text-moss" style="font-size:15px;letter-spacing:0.1em;">{step.num}</span>
+                <h3 class="h3" style="font-size:20px;">{step.title}</h3>
+              </div>
+              <p class="text-stone" style="font-size:14.5px;line-height:1.6;">{step.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Training -->
+  <section id="training" class="section bg-bone scroll-mt-24">
+    <div class="shell">
+      <div class="flex items-baseline gap-4 mb-8">
+        <span class="font-bold text-moss" style="font-size:18px;letter-spacing:0.08em;">01</span>
+        <h2 class="h2">Training</h2>
+      </div>
+      <p class="text-stone measure mb-10">
+        Courses are run on your land, in your context, with the people who will carry the plan after
+        we leave. Lengths below are typical; we adapt to the group.
+      </p>
+      <ul class="border-t border-line">
+        {
+          trainingCourses.map((c) => (
+            <li class="flex items-baseline justify-between gap-6 py-5 border-b border-line">
+              <span class="font-semibold text-charcoal" style="font-size:clamp(17px,2vw,20px);">{c.course}</span>
+              <span class="text-stone whitespace-nowrap" style="font-size:14px;letter-spacing:0.02em;">{c.length}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 Consultancy -->
+  <section id="consultancy" class="section-tight bg-bone scroll-mt-24">
+    <div class="shell">
+      <div class="flex items-baseline gap-4 mb-10">
+        <span class="font-bold text-moss" style="font-size:18px;letter-spacing:0.08em;">02</span>
+        <h2 class="h2">Consultancy</h2>
+      </div>
+      <div class="grid gap-px sm:grid-cols-3 bg-line border border-line">
+        {
+          consultancy.map((tile) => (
+            <div class="bg-bone p-7">
+              <div class="h-[3px] w-14 bg-charcoal mb-6" />
+              <h3 class="h3 mb-3" style="font-size:20px;">{tile.title}</h3>
+              <p class="text-stone" style="font-size:15px;line-height:1.6;">{tile.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Value chain solutions -->
+  <section id="value-chains" class="section bg-sand border-y border-line scroll-mt-24">
+    <div class="shell">
+      <div class="flex items-baseline gap-4 mb-6">
+        <span class="font-bold text-deep-moss" style="font-size:18px;letter-spacing:0.08em;">03</span>
+        <h2 class="h2">Value chain solutions</h2>
+      </div>
+      <p class="text-stone measure mb-10">
+        Built around the five freedoms of animals, delivered through our mobile Livestock Hub.
+      </p>
+      <ul class="grid gap-8 md:grid-cols-3">
+        {
+          valueChain.map((item, i) => (
+            <li style="border-top:3px solid var(--color-charcoal);" class="pt-5">
+              <span class="font-bold text-deep-moss" style="font-size:15px;letter-spacing:0.1em;">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <p class="text-ink mt-3" style="font-size:16px;line-height:1.6;">{item}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 Monitoring & research -->
+  <section id="monitoring" class="section bg-bone scroll-mt-24">
+    <div class="shell">
+      <div class="flex items-baseline gap-4 mb-6">
+        <span class="font-bold text-moss" style="font-size:18px;letter-spacing:0.08em;">04</span>
+        <h2 class="h2">Monitoring &amp; research</h2>
+      </div>
+      <p class="text-stone measure mb-10">
+        We build monitoring solutions that managers can actually run — fixed transects, seasonal
+        readings and EOV where the market requires it. Alongside client work we collaborate on field
+        research with the Dung Beetle Association, feeding findings back to the communities that host
+        it.
+      </p>
+      <div class="grid gap-px sm:grid-cols-3 bg-white/10 mb-16">
+        {
+          monitoring.map((tile) => (
+            <div class="bg-charcoal text-bone p-7">
+              <div class="h-[3px] w-14 bg-sage mb-6" />
+              <h3 class="h3 text-bone mb-3" style="font-size:20px;">{tile.title}</h3>
+              <p class="text-bone/80" style="font-size:15px;line-height:1.6;">{tile.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <EovBand heading="Proof, not promises." />
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="bg-deep-moss text-bone">
+    <div class="shell section text-center flex flex-col items-center">
+      <h2 class="h2 text-bone mb-5" style="max-width:20ch;">Not sure which service fits your land?</h2>
+      <p class="lead text-bone/85 measure mb-9">
+        Send us the size of your holding and what worries you most. We will tell you honestly whether
+        we are the right people.
+      </p>
+      <a href="/contact" class="btn btn-bone">Start a conversation</a>
+    </div>
+  </section>
+</BaseLayout>

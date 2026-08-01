@@ -1,0 +1,68 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { partners } from '../data/site';
+
+/*
+  "Our Network" — a centred wall of partner tiles (logo-wall feel).
+  Names are set in Archivo 700 per the brand rule (do not redraw partner logos).
+  TODO: when official logo lockups are cleared, drop them at
+  public/partners/<slug>.svg and render inside each tile above the name.
+*/
+---
+
+<section class="section bg-bone border-t border-line">
+  <div class="shell">
+    <!-- Centred header -->
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <Eyebrow class="mb-5">We work within</Eyebrow>
+      <h2 class="h2">Our Network</h2>
+      <p class="text-stone mt-6 mx-auto" style="max-width:54ch;">
+        The methodology is global; the ranches, farmers and networks are Southern African. These are
+        the partners and communities of practice we work within.
+      </p>
+    </div>
+
+    <!-- Hairline grid of tiles -->
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
+      {
+        partners.map((p) => {
+          const inner = (
+            <>
+              {/* TODO: <img src={`/partners/<slug>.svg`} …> once logo lockups are cleared */}
+              <span
+                class="font-bold text-charcoal"
+                style="font-size:19px;letter-spacing:-0.01em;line-height:1.15;"
+              >
+                {p.name}
+                {p.site && <span class="text-stone"> ↗</span>}
+              </span>
+              <span class="eyebrow mt-3" style="color:var(--color-bark);">{p.relation}</span>
+            </>
+          );
+          return (
+            <li class="border-b border-r border-line">
+              {p.site ? (
+                <a
+                  href={p.site}
+                  rel="noopener"
+                  target="_blank"
+                  class="flex flex-col items-center justify-center text-center gap-0 p-8 h-full transition-colors hover:bg-sand"
+                  style="min-height:170px;"
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div
+                  class="flex flex-col items-center justify-center text-center gap-0 p-8 h-full"
+                  style="min-height:170px;"
+                >
+                  {inner}
+                </div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
