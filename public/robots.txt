@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://grazingconcepts.africa/sitemap-index.xml
+Sitemap: https://grazingconcepts.com/sitemap-index.xml

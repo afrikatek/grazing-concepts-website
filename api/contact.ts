@@ -4,10 +4,10 @@
 //
 // Required env vars (set per Vercel project environment):
 //   RESEND_API_KEY        - server secret
-//   CONTACT_FROM          - verified Resend sender, e.g. "Grazing Concepts <enquiries@grazingconcepts.africa>"
+//   CONTACT_FROM          - verified Resend sender, e.g. "Grazing Concepts <enquiries@grazingconcepts.com>"
 //   CONTACT_TO            - recipient, e.g. grazingconceptszw@gmail.com
 //   TURNSTILE_SECRET_KEY  - server secret (omit to skip Turnstile verification locally)
-//   ALLOWED_ORIGIN        - e.g. https://grazingconcepts.africa (comma-separate to allow multiple)
+//   ALLOWED_ORIGIN        - e.g. https://grazingconcepts.com (comma-separate to allow multiple)
 //
 // The matching public site key lives in PUBLIC_TURNSTILE_SITE_KEY (build-time,
 // exposed to the browser by Astro).

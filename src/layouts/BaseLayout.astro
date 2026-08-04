@@ -9,6 +9,12 @@ interface Props {
   description?: string;
   /** Path-relative OG image, or absolute URL. Defaults to the brand card. */
   ogImage?: string;
+  /** og:type — 'website' for pages, 'article' for journal posts. */
+  ogType?: 'website' | 'article';
+  /** ISO date the article was published (only for ogType 'article'). */
+  publishedTime?: string;
+  /** ISO date the article was last modified (only for ogType 'article'). */
+  modifiedTime?: string;
   /** Extra JSON-LD object(s) to inject (e.g. BlogPosting). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -16,13 +22,19 @@ interface Props {
 const {
   title,
   description = site.description,
-  ogImage = '/og.svg',
+  ogImage = '/og.png',
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
   jsonLd,
 } = Astro.props;
 
 const fullTitle = `${title} — Grazing Concepts | Regenerative rangeland training & consultancy`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, site.url).href;
+// Only the brand card has known 1200×630 dimensions; hero images vary, so we
+// skip the width/height hints for them to avoid mis-cropping on social.
+const isDefaultOg = ogImage === '/og.png';
 
 // Organization + LocalBusiness structured data (site-wide).
 const orgLd = {
@@ -32,6 +44,8 @@ const orgLd = {
   name: site.name,
   description: site.description,
   url: site.url,
+  logo: new URL('/logo.jpeg', site.url).href,
+  image: new URL('/og.png', site.url).href,
   email: site.emails[0].address,
   telephone: site.phones[0].number,
   slogan: site.tagline,
@@ -59,6 +73,7 @@ const ldBlocks = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+    <link rel="apple-touch-icon" href="/logo.jpeg" />
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
 
@@ -66,13 +81,17 @@ const ldBlocks = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]
     <meta name="description" content={description} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
+    {isDefaultOg && <meta property="og:image:width" content="1200" />}
+    {isDefaultOg && <meta property="og:image:height" content="630" />}
     <meta property="og:locale" content="en_ZW" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />

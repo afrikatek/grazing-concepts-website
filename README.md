@@ -120,10 +120,10 @@ copy `.env.local.example` → `.env.local` for local dev):
 | Variable | Scope | Value |
 |---|---|---|
 | `RESEND_API_KEY` | Server (Secret) | key from resend.com/api-keys |
-| `CONTACT_FROM` | Server | verified Resend sender, e.g. `Grazing Concepts <enquiries@grazingconcepts.africa>` |
+| `CONTACT_FROM` | Server | verified Resend sender, e.g. `Grazing Concepts <enquiries@grazingconcepts.com>` |
 | `CONTACT_TO` | Server | inbox for enquiries, e.g. `grazingconceptszw@gmail.com` |
 | `TURNSTILE_SECRET_KEY` | Server (Secret) | Cloudflare Turnstile secret |
-| `ALLOWED_ORIGIN` | Server | `https://grazingconcepts.africa` (comma-separate for more) |
+| `ALLOWED_ORIGIN` | Server | `https://grazingconcepts.com` (comma-separate for more) |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Build (public) | Cloudflare Turnstile **site** key |
 
 - **Resend sender:** add your domain in Resend and paste its SPF/DKIM records into
@@ -170,7 +170,7 @@ npm run build      # astro check + build; must finish with 0 errors
 ### 1. Get the service keys (needed only for the contact form)
 
 - **Resend** (email): create an API key, then verify the sending domain
-  (`grazingconcepts.africa`) by adding the SPF/DKIM DNS records Resend gives you.
+  (`grazingconcepts.com`) by adding the SPF/DKIM DNS records Resend gives you.
   For a quick test before verifying, send from `onboarding@resend.dev`.
 - **Cloudflare Turnstile** (spam protection): create a widget to get a **site key**
   and **secret key** pair. Optional — skip both keys and the form still works
@@ -211,10 +211,10 @@ Preview). Mark secrets as *Sensitive*.
 | Variable | Type | Example / notes |
 |---|---|---|
 | `RESEND_API_KEY` | Secret | `re_…` from resend.com/api-keys |
-| `CONTACT_FROM` | Plain | `Grazing Concepts <enquiries@grazingconcepts.africa>` (verified sender) |
+| `CONTACT_FROM` | Plain | `Grazing Concepts <enquiries@grazingconcepts.com>` (verified sender) |
 | `CONTACT_TO` | Plain | `grazingconceptszw@gmail.com` (any inbox) |
 | `TURNSTILE_SECRET_KEY` | Secret | Cloudflare Turnstile secret |
-| `ALLOWED_ORIGIN` | Plain | `https://grazingconcepts.africa` (comma-separate for more) |
+| `ALLOWED_ORIGIN` | Plain | `https://grazingconcepts.com` (comma-separate for more) |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Plain (build) | Cloudflare Turnstile **site** key |
 
 Or via CLI: `vercel env add <NAME> production` for each.
@@ -228,9 +228,9 @@ vercel --prod      # redeploy so the variables take effect
 
 ### 4. Custom domain
 
-Vercel → Project → **Settings → Domains → Add** `grazingconcepts.africa`, then
+Vercel → Project → **Settings → Domains → Add** `grazingconcepts.com`, then
 point DNS as Vercel instructs. Keep `ALLOWED_ORIGIN` and `astro.config.mjs`
-(`site:` — currently `https://grazingconcepts.africa`) matching the final URL so
+(`site:` — currently `https://grazingconcepts.com`) matching the final URL so
 CORS, sitemap, RSS and canonical links stay correct.
 
 ### 5. Verify

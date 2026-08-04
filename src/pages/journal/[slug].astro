@@ -22,10 +22,12 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post, prev, next, related } = Astro.props;
-const { title, description, category, pubDate, author, heroImage, heroAlt, readingTime } = post.data;
+const { title, description, category, pubDate, updatedDate, author, heroImage, heroAlt, readingTime } = post.data;
 const { Content } = await render(post);
 
 const url = new URL(`/journal/${post.id}`, site.url).href;
+const imageUrl = heroImage.startsWith('http') ? heroImage : new URL(heroImage, site.url).href;
+const modified = updatedDate ?? pubDate;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -33,11 +35,22 @@ const jsonLd = {
   headline: title,
   description,
   datePublished: isoDate(pubDate),
+  dateModified: isoDate(modified),
   author: { '@type': 'Person', name: author },
   publisher: { '@id': `${site.url}/#organization` },
   articleSection: category,
-  image: heroImage,
+  image: imageUrl,
   mainEntityOfPage: url,
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Field Journal', item: new URL('/journal', site.url).href },
+    { '@type': 'ListItem', position: 2, name: category, item: new URL(`/journal/category/${category.toLowerCase()}`, site.url).href },
+    { '@type': 'ListItem', position: 3, name: title, item: url },
+  ],
 };
 
 const share = [
@@ -52,7 +65,15 @@ const relatedOrRecent =
     : [prev, next].filter((p): p is NonNullable<typeof p> => Boolean(p));
 ---
 
-<BaseLayout title={title} description={description} ogImage={heroImage} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={heroImage}
+  ogType="article"
+  publishedTime={pubDate.toISOString()}
+  modifiedTime={modified.toISOString()}
+  jsonLd={[jsonLd, breadcrumbLd]}
+>
   <article>
     <!-- Post header -->
     <header class="bg-charcoal text-bone">

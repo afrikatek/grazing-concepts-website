@@ -8,7 +8,7 @@ export const site = {
   name: 'Grazing Concepts',
   legalName: 'Grazing Concepts',
   tagline: 'Livestock partnering with nature',
-  url: 'https://grazingconcepts.africa',
+  url: 'https://grazingconcepts.com',
   description:
     'Training, consultancy and Ecological Outcome Verification monitoring for regenerative rangelands in Zimbabwe. Based in Gweru.',
   mission:

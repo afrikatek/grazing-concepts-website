@@ -30,7 +30,7 @@ You will do this once, in order:
 - A **Vercel** account — <https://vercel.com/signup> (free Hobby plan is fine).
 - A **Resend** account — <https://resend.com> (free tier is fine).
 - A **Cloudflare** account — <https://dash.cloudflare.com> (Turnstile is free).
-- Access to **DNS** for `grazingconcepts.africa` (to verify the Resend sender and,
+- Access to **DNS** for `grazingconcepts.com` (to verify the Resend sender and,
   optionally, point the domain at Vercel).
 
 Confirm the build is healthy before deploying:
@@ -46,12 +46,12 @@ npm run build      # runs astro check + astro build; must finish with 0 errors
 
 1. Sign in to Resend → **API Keys** → **Create API Key**. Copy it (starts with
    `re_…`). This becomes `RESEND_API_KEY`. Keep it secret.
-2. Resend → **Domains** → **Add Domain** → enter `grazingconcepts.africa`.
+2. Resend → **Domains** → **Add Domain** → enter `grazingconcepts.com`.
 3. Resend shows a set of **DNS records** (SPF `TXT`, DKIM `TXT`/`CNAME`, and a
    `MX` for the bounce subdomain). Add each one in your DNS provider, then click
    **Verify** in Resend. Verification usually completes within minutes.
 4. Your sender address must be **on that verified domain**, e.g.
-   `Grazing Concepts <enquiries@grazingconcepts.africa>`. This becomes
+   `Grazing Concepts <enquiries@grazingconcepts.com>`. This becomes
    `CONTACT_FROM`.
 
 > **Test before the domain is verified:** use
@@ -69,7 +69,7 @@ verified domain).
 
 1. Cloudflare dashboard → **Turnstile** → **Add widget**.
 2. Name it (e.g. "Grazing Concepts contact"), and add the hostnames it may run on:
-   `grazingconcepts.africa` and `localhost` (for local testing).
+   `grazingconcepts.com` and `localhost` (for local testing).
 3. Cloudflare gives you two keys:
    - **Site Key** → `PUBLIC_TURNSTILE_SITE_KEY` (public; embedded in the page).
    - **Secret Key** → `TURNSTILE_SECRET_KEY` (server-side; keep secret).
@@ -120,10 +120,10 @@ Set these in **Vercel → your Project → Settings → Environment Variables**,
 | Variable | Type | Example / notes |
 |---|---|---|
 | `RESEND_API_KEY` | Secret | `re_…` (from step 1) |
-| `CONTACT_FROM` | Plain | `Grazing Concepts <enquiries@grazingconcepts.africa>` (verified sender) |
+| `CONTACT_FROM` | Plain | `Grazing Concepts <enquiries@grazingconcepts.com>` (verified sender) |
 | `CONTACT_TO` | Plain | `grazingconceptszw@gmail.com` |
 | `TURNSTILE_SECRET_KEY` | Secret | Turnstile secret (from step 2) |
-| `ALLOWED_ORIGIN` | Plain | `https://grazingconcepts.africa` (comma-separate to allow more) |
+| `ALLOWED_ORIGIN` | Plain | `https://grazingconcepts.com` (comma-separate to allow more) |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Plain (build) | Turnstile **site** key (from step 2) |
 
 Or via the CLI:
@@ -152,14 +152,14 @@ vercel --prod        # redeploy production with the new variables
 
 ## 5. Custom domain
 
-1. Vercel → Project → **Settings → Domains → Add** → `grazingconcepts.africa`
-   (and `www.grazingconcepts.africa` if wanted).
+1. Vercel → Project → **Settings → Domains → Add** → `grazingconcepts.com`
+   (and `www.grazingconcepts.com` if wanted).
 2. Follow Vercel's instructions to point DNS at Vercel — either an `A` record to
    Vercel's IP, or a `CNAME` for `www`, or delegate the domain's nameservers.
 3. Make sure `ALLOWED_ORIGIN` matches the final production URL exactly
-   (scheme + host, no trailing slash), e.g. `https://grazingconcepts.africa`.
+   (scheme + host, no trailing slash), e.g. `https://grazingconcepts.com`.
 4. The site URL in `astro.config.mjs` (`site:`) is already
-   `https://grazingconcepts.africa`, so the sitemap, RSS and canonical URLs are
+   `https://grazingconcepts.com`, so the sitemap, RSS and canonical URLs are
    correct. Update it there if the production domain ever changes.
 
 ---
